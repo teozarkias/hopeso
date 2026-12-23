@@ -1,0 +1,151 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px var(--pad);
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 56px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 620px;
+}
+
+.heading,
+.week,
+.name {
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.heading {
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+.week {
+  font-size: clamp(28px, 3vw, 36px);
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  border-bottom: 4px solid var(--blue);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 32px 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* each card is a record sleeve, with the record showing over its top edge */
+.sleeve {
+  position: relative;
+  padding-top: 56px;
+  overflow: clip; /* the turning square around the record must not widen the page */
+}
+
+.record {
+  position: absolute;
+  top: 24px;
+  left: 5%;
+  width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 300deg, transparent 0deg, rgba(197, 218, 238, 0.35) 40deg, transparent 90deg, transparent 180deg, rgba(197, 218, 238, 0.25) 220deg, transparent 270deg),
+    repeating-radial-gradient(circle, #071b31 0 2px, #1d446b 3px, #071b31 4px);
+  transition: translate 0.35s ease;
+}
+
+.media {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1;
+  background: var(--navy);
+}
+
+/* tonight's record is pulled out; the others come out under the mouse. None of them turns by itself. */
+.card[data-tonight] .record {
+  translate: 0 -22px;
+}
+
+@media (hover: hover) {
+  .card:hover .record {
+    translate: 0 -22px;
+  }
+}
+
+.photo {
+  object-fit: cover;
+}
+
+/* stands in for a photo: the speckled banner of the site with the date on it */
+.poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: var(--blue);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.22) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 70% 65%, rgba(255, 255, 255, 0.14) 3px, transparent 4px),
+    radial-gradient(circle at 45% 80%, rgba(255, 255, 255, 0.1) 6px, transparent 7px);
+  background-size: 67px 53px, 131px 97px, 211px 173px;
+  color: var(--white);
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-size: clamp(72px, 9vw, 112px);
+  font-weight: 800;
+}
+
+.poster span {
+  border-bottom: 8px solid var(--yellow);
+  line-height: 1.1;
+}
+
+.today {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 14px;
+  background: var(--yellow);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.info {
+  flex: 1;
+  background: var(--sky);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px 22px;
+}
+
+.when {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--soft);
+}
+
+.name {
+  font-size: 30px;
+}

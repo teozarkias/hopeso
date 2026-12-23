@@ -1,0 +1,66 @@
+/* blue vinyl: the site's navy, deepened */
+.record {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, transparent 58%, #05152a 58.3% 59.6%, transparent 59.9%, transparent 77%, #05152a 77.3% 78.4%, transparent 78.7%),
+    repeating-radial-gradient(circle, #071b31 0 2px, #133456 3px, #071b31 4px);
+  box-shadow: 0 0 0 5px #05152a, 0 30px 80px rgba(3, 14, 30, 0.55);
+}
+
+.label {
+  position: absolute;
+  inset: 33%;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 5px var(--yellow);
+  /* a slow drift, plus a motor that runs only while a song plays: together one turn in 1.8s */
+  animation: spin 8s linear infinite, motor 2.323s linear infinite paused;
+}
+
+.playing .label {
+  animation-play-state: running, running;
+}
+
+@keyframes motor {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--white);
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.logo {
+  position: absolute;
+  inset: 22%;
+  width: 56%;
+  height: 56%;
+  border-radius: 50%;
+  background: var(--white);
+  object-fit: cover;
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 25deg, transparent 0deg, rgba(197, 218, 238, 0.2) 35deg, transparent 75deg, transparent 180deg, rgba(197, 218, 238, 0.16) 215deg, transparent 255deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 36%, #000 37% 98%, transparent 100%);
+  mask: radial-gradient(circle closest-side, transparent 36%, #000 37% 98%, transparent 100%);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

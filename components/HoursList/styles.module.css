@@ -1,0 +1,41 @@
+/* Every colour and size below can be overridden with --hours-* variables set by the parent design. */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hours-gap, 0);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: var(--hours-row-padding, 12px 14px);
+  border-radius: var(--hours-row-radius, 0);
+  border-bottom: var(--hours-row-border, none);
+  font-size: 18px;
+  font-weight: var(--hours-weight, 500);
+}
+
+.row[data-today="true"] {
+  background: var(--hours-today-bg, transparent);
+  font-weight: var(--hours-today-weight, 800);
+}
+
+.tag {
+  margin-left: 10px;
+  color: var(--hours-tag-color, currentColor);
+  font-family: var(--hours-tag-font, inherit);
+  font-size: var(--hours-tag-size, 13px);
+  font-weight: 800;
+  letter-spacing: var(--hours-tag-spacing, 0.08em);
+  text-transform: uppercase;
+}
+
+.times {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

@@ -1,0 +1,33 @@
+/* Themed from the design that renders it, e.g. .root { --toggle-active-bg: #ffb547; } */
+.toggle {
+  display: inline-flex;
+  border: var(--toggle-border-width, 1.5px) solid var(--toggle-border, currentColor);
+  border-radius: var(--toggle-radius, 999px);
+  overflow: hidden;
+  font-family: var(--toggle-font, inherit);
+}
+
+.option {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.option[aria-pressed="true"] {
+  background: var(--toggle-active-bg, currentColor);
+  color: var(--toggle-active-fg, #000);
+}
+
+.option:focus-visible {
+  outline: 3px solid var(--toggle-active-bg, currentColor);
+  outline-offset: -3px;
+}

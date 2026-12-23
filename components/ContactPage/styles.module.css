@@ -1,0 +1,51 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px var(--pad);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+
+  --hours-row-border: 2px dotted var(--ice);
+  --hours-today-bg: var(--yellow);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.address {
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* one column as wide as the longest label, so the three buttons line up on both sides */
+.buttons {
+  display: grid;
+  justify-content: start;
+  gap: 12px;
+}
+
+.heading {
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+@media (max-width: 760px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+}

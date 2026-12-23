@@ -1,0 +1,74 @@
+/* room under the footer, so the player never hides its links */
+:global(body):has(.player:not(.closed)) :global(footer)::after {
+  content: "";
+  display: block;
+  height: 150px;
+}
+
+.player {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 20;
+  width: min(360px, calc(100vw - 24px));
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: 0 0 0 2px var(--yellow), 0 14px 40px rgba(3, 14, 30, 0.45);
+}
+
+.closed {
+  visibility: hidden;
+}
+
+.slot {
+  position: relative;
+  min-height: 80px;
+}
+
+/* the next song's player: loaded, but not shown until it is put on */
+.waiting {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 6px 6px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.head p {
+  flex: 1;
+}
+
+.close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--white);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--blue);
+}
+
+.failed {
+  padding: 4px 6px 8px;
+  font-size: 14px;
+}
+
+.failed a {
+  text-decoration: underline;
+}

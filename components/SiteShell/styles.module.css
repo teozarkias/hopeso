@@ -1,0 +1,155 @@
+.display {
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell main {
+  flex: 1;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 14px var(--pad);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+}
+
+.logo,
+.footerLogo {
+  background: var(--white);
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.wordmark {
+  composes: display;
+  font-size: 38px;
+  text-transform: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(18px, 2.6vw, 36px);
+}
+
+.navLink {
+  composes: display;
+  padding: 10px 0;
+  font-size: 21px;
+  border-bottom: 4px solid transparent;
+}
+
+.navLink:hover,
+.navLink[aria-current="page"] {
+  border-bottom-color: var(--yellow);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.phone {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--white);
+  color: var(--navy);
+  border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0 12px;
+  }
+
+  .logo {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* the wordmark goes first, so that four links and the buttons stay on one row */
+@media (max-width: 900px) {
+  .wordmark {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .navLink {
+    font-size: 18px;
+  }
+}
+
+.footer {
+  padding: 48px var(--pad);
+  background: var(--navy);
+  color: var(--ice);
+}
+
+.footerInner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.footerText {
+  margin-right: auto;
+  font-size: 15px;
+}
+
+.tagline {
+  composes: display;
+  font-size: 28px;
+  color: var(--white);
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.social {
+  padding: 10px 18px;
+  border: 2px solid var(--white);
+  border-radius: 999px;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.social:hover {
+  background: var(--white);
+  color: var(--navy);
+}

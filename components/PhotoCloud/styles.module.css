@@ -1,0 +1,117 @@
+.stage {
+  /* distance from the eye to the screen: everything is sized from it */
+  --d: max(60vw, 52vh, 420px);
+  --spread-x: 1;
+  --spread-y: 1;
+  position: relative;
+  height: 100vh;
+  height: 100svh; /* on phones: the screen without the browser's toolbars */
+  overflow: hidden;
+  perspective: var(--d);
+  touch-action: pinch-zoom; /* a finger drag turns the view; there is nothing to scroll */
+  user-select: none;
+  /* wide, faint grooves carry the record on to the edges of the screen */
+  background-color: var(--blue);
+  background-image: repeating-radial-gradient(circle at 50% 50%, transparent 0 25px, rgba(255, 255, 255, 0.07) 26px, transparent 27px);
+}
+
+/* the record behind the photos, tilting a little with the view */
+.backdrop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(118vh, 135vw);
+  translate: -50% -50%;
+  pointer-events: none;
+  transform: perspective(1200px)
+    rotateX(calc(var(--turn-pitch, 0) * 0.5deg))
+    rotateY(calc(var(--turn-yaw, 0) * 0.14deg)); /* the view turns a long way; the record only leans */
+}
+
+/* one sphere. translateZ puts its centre where the viewer's eye is */
+.layer {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  transform: translateZ(var(--d))
+    rotateX(calc(var(--turn-pitch, 0) * var(--share) * 1deg))
+    rotateY(calc(var(--turn-yaw, 0) * var(--share) * 1deg));
+}
+
+.near {
+  --share: 1;
+  --radius: 1;
+  --opacity: 0.92;
+}
+
+.far {
+  --share: 0.4;
+  --radius: 1.7;
+  --opacity: 0.4;
+}
+
+.tile {
+  --width: calc(var(--d) * var(--size));
+  --height: calc(var(--width) / var(--ratio));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--width);
+  height: var(--height);
+  margin: calc(var(--height) / -2) 0 0 calc(var(--width) / -2);
+  opacity: var(--opacity);
+  /* turn to the direction, then step back by the radius, so the photo faces the centre */
+  transform: rotateY(calc(var(--yaw) * var(--spread-x) * -1deg))
+    rotateX(calc(var(--pitch) * var(--spread-y) * 1deg))
+    translateZ(calc(var(--d) * var(--radius) * -1));
+  animation: appear 0.9s ease both;
+  animation-delay: calc(var(--order) * 70ms);
+}
+
+/* the layers ignore the pointer; a front photo takes it back */
+.link {
+  pointer-events: auto;
+}
+
+.tag {
+  position: absolute;
+  pointer-events: none; /* on a small photo the hidden label is wider than the photo and would take taps beside it */
+  left: 8px;
+  bottom: 8px;
+  padding: 4px 12px;
+  background: var(--yellow);
+  color: var(--navy);
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+/* only where there is a real pointer: on phones a hover would stick after a touch */
+@media (hover: hover) {
+  .link:hover {
+    opacity: 1;
+    outline: 4px solid var(--yellow);
+  }
+
+  .link:hover .tag {
+    opacity: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* an upright screen is tall and narrow: bring the photos closer together sideways and apart vertically */
+@media (max-aspect-ratio: 1 / 1) {
+  .stage {
+    --spread-x: 0.62;
+    --spread-y: 1.7;
+  }
+}
