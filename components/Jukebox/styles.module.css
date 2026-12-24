@@ -116,3 +116,26 @@
   display: block;
   height: 72px;
 }
+
+/* shown when a phone has not let the song start: points down at Spotify's ▶, without covering it */
+.tap {
+  position: absolute;
+  right: 40px;
+  bottom: calc(100% + 10px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tap::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 22px;
+  border: 6px solid transparent;
+  border-top-color: var(--yellow);
+}

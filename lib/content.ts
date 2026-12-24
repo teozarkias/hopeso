@@ -25,6 +25,7 @@ const el = {
     player: "Μουσική",
     shrink: "Σμίκρυνση και παύση",
     restore: "Άνοιγμα και αναπαραγωγή",
+    tap: "Πάτα ▶ στο Spotify για να παίξει",
     failed: "Το Spotify δεν φόρτωσε. Άνοιξέ το εκεί:",
   },
   nav: {
@@ -166,6 +167,7 @@ const en: Dictionary = {
     player: "Music",
     shrink: "Shrink and pause",
     restore: "Open and play",
+    tap: "Tap ▶ on Spotify to play",
     failed: "Spotify did not load. Open it there:",
   },
   nav: {
