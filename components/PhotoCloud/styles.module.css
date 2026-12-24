@@ -28,27 +28,15 @@
     rotateY(calc(var(--turn-yaw, 0) * 0.14deg)); /* the view turns a long way; the record only leans */
 }
 
-/* one sphere. translateZ puts its centre where the viewer's eye is */
-.layer {
+/* the sphere of photos. translateZ puts its centre where the viewer's eye is */
+.sphere {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
   pointer-events: none;
   transform: translateZ(var(--d))
-    rotateX(calc(var(--turn-pitch, 0) * var(--share) * 1deg))
-    rotateY(calc(var(--turn-yaw, 0) * var(--share) * 1deg));
-}
-
-.near {
-  --share: 1;
-  --radius: 1;
-  --opacity: 0.92;
-}
-
-.far {
-  --share: 0.4;
-  --radius: 1.7;
-  --opacity: 0.4;
+    rotateX(calc(var(--turn-pitch, 0) * 1deg))
+    rotateY(calc(var(--turn-yaw, 0) * 1deg));
 }
 
 .tile {
@@ -60,19 +48,16 @@
   width: var(--width);
   height: var(--height);
   margin: calc(var(--height) / -2) 0 0 calc(var(--width) / -2);
-  opacity: var(--opacity);
-  /* turn to the direction, then step back by the radius, so the photo faces the centre */
+  opacity: 0.92;
+  /* turn to the direction, then step back, so the photo faces the centre */
   transform: rotateY(calc(var(--yaw) * var(--spread-x) * -1deg))
     rotateX(calc(var(--pitch) * var(--spread-y) * 1deg))
-    translateZ(calc(var(--d) * var(--radius) * -1));
+    translateZ(calc(var(--d) * -1));
   animation: appear 0.9s ease both;
   animation-delay: calc(var(--order) * 70ms);
+  pointer-events: auto; /* the sphere itself ignores the pointer */
 }
 
-/* the layers ignore the pointer; a front photo takes it back */
-.link {
-  pointer-events: auto;
-}
 
 .tag {
   position: absolute;
@@ -92,12 +77,12 @@
 
 /* only where there is a real pointer: on phones a hover would stick after a touch */
 @media (hover: hover) {
-  .link:hover {
+  .tile:hover {
     opacity: 1;
     outline: 4px solid var(--yellow);
   }
 
-  .link:hover .tag {
+  .tile:hover .tag {
     opacity: 1;
   }
 }

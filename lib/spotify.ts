@@ -4,6 +4,7 @@ export type PlaybackState = { isPaused: boolean; isBuffering: boolean; position:
 export type SpotifyController = {
   play(): void;
   pause(): void;
+  resume(): void;
   destroy(): void;
   addListener(event: "ready", listener: () => void): void;
   addListener(event: "playback_update", listener: (event: { data: PlaybackState }) => void): void;

@@ -9,8 +9,11 @@ export type BarEvent = {
   title: string;
   /** Kind of night, e.g. "Vinyl set". Left out when the title already says it. */
   series?: string;
-  /** null draws a date poster instead. position is the CSS object-position of the square crop. */
-  photo: { src: string; alt: Localized; position: string } | null;
+  /**
+   * null draws a date poster instead. A photo is cropped to a square, around `position` (CSS object-position).
+   * A poster has lettering that a crop would cut, so give it `backdrop`: it is shown whole, on that colour.
+   */
+  photo: { src: string; alt: Localized; position?: string; backdrop?: string } | null;
 };
 
 /**
@@ -23,11 +26,14 @@ export const EVENTS: BarEvent[] = [
     date: "2026-12-24",
     time: "20:00",
     title: "Timothy",
-    series: "Vinyl set",
+    series: "Vinyl session",
     photo: {
-      src: "/photos/events/hopeso-event-timothy.jpg",
-      alt: { el: "DJ στα decks, μπροστά από τα ράφια με τους δίσκους του Hope So", en: "A DJ at the decks in front of Hope So's record shelves" },
-      position: "50% 68%",
+      src: "/photos/events/hopeso-event-timothy-poster.jpg",
+      alt: {
+        el: "Αφίσα του Timothy's Vinyl Session, 24.12 στις 8PM, με δίσκους βινυλίου σε σχήμα χριστουγεννιάτικου δέντρου",
+        en: "Poster for Timothy's Vinyl Session, 24.12 at 8PM, with vinyl records stacked like a Christmas tree",
+      },
+      backdrop: "#da5123",
     },
   },
   {
@@ -52,7 +58,20 @@ export const EVENTS: BarEvent[] = [
     },
   },
   { date: "2026-12-27", time: "18:00", title: "Mister Kentro", series: "Vinyl set", photo: null },
-  { date: "2026-12-28", time: "21:00", title: "Case Zero", series: "Live Sessions", photo: null },
+  {
+    date: "2026-12-28",
+    time: "21:00",
+    title: "Case Zero",
+    series: "Live Sessions",
+    photo: {
+      src: "/photos/events/hopeso-event-casezero-poster.jpg",
+      alt: {
+        el: "Αφίσα των Case Zero, Δευτέρα 28.12 στις 21.00, με τρία μέλη της μπάντας μέσα σε κορνίζα",
+        en: "Poster for Case Zero, Monday 28.12 at 21.00, with three members of the band inside a picture frame",
+      },
+      backdrop: "#fff",
+    },
+  },
 ];
 
 /** A night that runs past midnight still belongs to the day it started. The bar closes by 02:30. */

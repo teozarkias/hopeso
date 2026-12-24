@@ -25,16 +25,6 @@
   font-weight: var(--hours-today-weight, 800);
 }
 
-.tag {
-  margin-left: 10px;
-  color: var(--hours-tag-color, currentColor);
-  font-family: var(--hours-tag-font, inherit);
-  font-size: var(--hours-tag-size, 13px);
-  font-weight: 800;
-  letter-spacing: var(--hours-tag-spacing, 0.08em);
-  text-transform: uppercase;
-}
-
 .times {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

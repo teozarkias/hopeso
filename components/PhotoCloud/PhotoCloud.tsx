@@ -13,14 +13,13 @@ import styles from "./styles.module.css";
  *
  * Every photo sits on the inside of a sphere whose centre is the visitor's eye:
  * yaw and pitch say in which direction (degrees), size how wide it is.
- * Two spheres are used. The far one is bigger and turns less, which gives depth.
- * The near photos are also links to the page that matches what they show.
+ * The photos are also links to the page that matches what they show.
  */
 type Page = "/menu" | "/whats-on" | "/gallery";
-type Tile = { src: string; ratio: number; yaw: number; pitch: number; size: number; href?: Page };
+type Tile = { src: string; ratio: number; yaw: number; pitch: number; size: number; href: Page };
 
 /**
- * How far the near sphere turns, in degrees. A mouse turns it only a little around the middle of the
+ * How far the sphere turns, in degrees. A mouse turns it only a little around the middle of the
  * screen, so a photo there is easy to click, and much further as it nears an edge.
  */
 const TURN = { yaw: 76, middle: 14, pitch: 9 };
@@ -31,7 +30,6 @@ const UPRIGHT_YAW = 62;
 const DRAG = 57;
 /** A photo turned further than this to one side is behind the visitor and is not drawn. */
 const IN_SIGHT = 80;
-const FAR_SHARE = 0.4; // the same as --share of .far in the stylesheet
 /** A slow sway, so that the picture is alive on phones and while the mouse rests. */
 const SWAY = { yaw: 6, pitch: 2 };
 
@@ -51,9 +49,9 @@ function home(name: string, ratio: number): { src: string; ratio: number } {
 const christmas = { src: "/photos/events/hopeso-event-christmas.jpg", ratio: 3 / 4 };
 const vinylNight = { src: "/photos/events/hopeso-event-entropia.jpg", ratio: 16 / 9 };
 
-// The front photos must not overlap, on wide or upright screens: check both after moving one.
+// The photos must not overlap, on wide or upright screens: check both after moving one.
 // href: food and drink open the menu, nights at the bar open the events, the room itself opens the gallery.
-const NEAR: Tile[] = [
+const PHOTOS: Tile[] = [
   // what is seen first, around the middle
   { ...home("bar-dog", 16 / 9), href: "/gallery", yaw: -39, pitch: 20, size: 0.27 },
   { ...photo("window-seats"), href: "/gallery", yaw: -37, pitch: -5, size: 0.26 },
@@ -89,30 +87,7 @@ const NEAR: Tile[] = [
   { ...home("coffee-machine", 16 / 9), href: "/gallery", yaw: 113, pitch: 14, size: 0.27 },
 ];
 
-const FAR: Tile[] = [
-  { ...home("coffee-machine", 16 / 9), yaw: -72, pitch: -16, size: 0.44 },
-  { ...home("terrace-night", 3 / 4), yaw: -66, pitch: 9, size: 0.3 },
-  { ...photo("coffee-table"), yaw: -50, pitch: -3, size: 0.32 },
-  { ...photo("bar-counter"), yaw: -29, pitch: -18, size: 0.3 },
-  { ...christmas, yaw: -17, pitch: 22, size: 0.3 },
-  { ...photo("avocado-spread"), yaw: -5, pitch: 21, size: 0.3 },
-  { ...photo("brunch-plates"), yaw: 11, pitch: -20, size: 0.3 },
-  { ...photo("coffee-flowers"), yaw: 24, pitch: 17, size: 0.3 },
-  { ...photo("window-seats"), yaw: 40, pitch: -3, size: 0.32 },
-  { ...photo("coffee-table"), yaw: 52, pitch: 18, size: 0.3 },
-  { ...home("bar-night", 3 / 4), yaw: 66, pitch: -12, size: 0.3 },
-  { ...home("dj-shelves", 16 / 9), yaw: 74, pitch: 9, size: 0.44 },
-  { ...photo("record-shelves"), yaw: -34, pitch: 21, size: 0.48 },
-];
-
-// One size per file, so that the browser fetches each photo once even when both spheres show it.
-const WIDE = new Set(
-  NEAR.filter(function isWide(tile) {
-    return tile.size > 0.3;
-  }).map(function source(tile) {
-    return tile.src;
-  }),
-);
+const WIDE = 0.3; // photos larger than this are fetched at a larger size
 
 /** The numbers each tile needs, handed to the stylesheet as CSS variables. */
 function place(tile: Tile, index: number): CSSProperties {
@@ -155,8 +130,7 @@ export function PhotoCloud() {
     /** Hides what has ended up behind the visitor, where the browser would draw it wrongly. */
     function cull() {
       for (const tile of tiles) {
-        const share = tile.matches("a") ? 1 : FAR_SHARE;
-        const aside = Number(tile.dataset.yaw) * spread - angle.yaw * share;
+        const aside = Number(tile.dataset.yaw) * spread - angle.yaw;
         tile.style.visibility = Math.abs(aside) > IN_SIGHT ? "hidden" : "";
       }
     }
@@ -252,21 +226,12 @@ export function PhotoCloud() {
   }, []);
 
   function renderTile(tile: Tile, index: number) {
-    const sizes = WIDE.has(tile.src) ? "(max-width: 700px) 55vw, 30vw" : "(max-width: 700px) 35vw, 18vw";
-    const picture = <Image src={tile.src} alt="" fill loading="eager" sizes={sizes} draggable={false} />;
-
-    if (!tile.href) {
-      return (
-        <div key={index} className={styles.tile} style={place(tile, index)} data-yaw={tile.yaw}>
-          {picture}
-        </div>
-      );
-    }
+    const sizes = tile.size > WIDE ? "(max-width: 700px) 55vw, 30vw" : "(max-width: 700px) 35vw, 18vw";
 
     // Left out of the tab order: these repeat the menu behind the logo, which keyboards and screen readers use.
     return (
-      <Link key={index} className={`${styles.tile} ${styles.link}`} style={place(tile, index)} data-yaw={tile.yaw} href={tile.href} tabIndex={-1} draggable={false}>
-        {picture}
+      <Link key={tile.src} className={styles.tile} style={place(tile, index)} data-yaw={tile.yaw} href={tile.href} tabIndex={-1} draggable={false}>
+        <Image src={tile.src} alt="" fill loading="eager" sizes={sizes} draggable={false} />
         <span className={styles.tag}>{pageNames[tile.href]}</span>
       </Link>
     );
@@ -277,8 +242,7 @@ export function PhotoCloud() {
       <div className={styles.backdrop}>
         <Vinyl />
       </div>
-      <div className={`${styles.layer} ${styles.far}`}>{FAR.map(renderTile)}</div>
-      <div className={`${styles.layer} ${styles.near}`}>{NEAR.map(renderTile)}</div>
+      <div className={styles.sphere}>{PHOTOS.map(renderTile)}</div>
     </div>
   );
 }

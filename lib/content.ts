@@ -23,8 +23,8 @@ const el = {
     spin: "Γύρισε τον δίσκο και άκουσε ένα τραγούδι",
     hint: "Γύρισέ με",
     player: "Μουσική",
-    from: "Από τον δίσκο",
-    close: "Κλείσιμο και παύση",
+    shrink: "Σμίκρυνση και παύση",
+    restore: "Άνοιγμα και αναπαραγωγή",
     failed: "Το Spotify δεν φόρτωσε. Άνοιξέ το εκεί:",
   },
   nav: {
@@ -164,8 +164,8 @@ const en: Dictionary = {
     spin: "Spin the record to hear a song",
     hint: "Spin me",
     player: "Music",
-    from: "From the album",
-    close: "Close and pause",
+    shrink: "Shrink and pause",
+    restore: "Open and play",
     failed: "Spotify did not load. Open it there:",
   },
   nav: {

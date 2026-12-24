@@ -81,19 +81,34 @@
   background: var(--navy);
 }
 
-/* tonight's record is pulled out; the others come out under the mouse. None of them turns by itself. */
-.card[data-tonight] .record {
-  translate: 0 -22px;
-}
-
+/* The records rest at one height. Under the mouse tonight's rises, and the others drop out of sight
+   behind their sleeves (32px would just cover them). None of them turns by itself. */
 @media (hover: hover) {
   .card:hover .record {
+    translate: 0 40px;
+  }
+
+  .card[data-tonight]:hover .record {
+    translate: 0 -22px;
+  }
+}
+
+/* no mouse to hover with, so tonight's is left raised */
+@media (hover: none) {
+  .card[data-tonight] .record {
     translate: 0 -22px;
   }
 }
 
 .photo {
   object-fit: cover;
+}
+
+/* a poster, never cropped */
+.whole {
+  object-fit: contain;
+  border: 2px solid var(--sky); /* a white poster would otherwise melt into the white page */
+  border-bottom: 0;
 }
 
 /* stands in for a photo: the speckled banner of the site with the date on it */

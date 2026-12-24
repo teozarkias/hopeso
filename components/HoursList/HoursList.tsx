@@ -20,11 +20,9 @@ export function HoursList() {
         // `status` is null until the browser has told us the time (see useOpenStatus).
         const isToday = status?.todayIndex === index;
         return (
-          <li key={name} className={styles.row} data-today={isToday}>
-            <span>
-              {name}
-              {isToday && <span className={styles.tag}>{t.status.today}</span>}
-            </span>
+          // aria-current tells screen readers what the background colour tells everyone else
+          <li key={name} className={styles.row} data-today={isToday} aria-current={isToday ? "date" : undefined}>
+            <span>{name}</span>
             <span className={styles.times}>{`${OPENING_TIME} – ${CLOSING_TIMES[index]}`}</span>
           </li>
         );

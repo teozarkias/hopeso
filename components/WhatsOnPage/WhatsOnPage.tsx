@@ -52,12 +52,12 @@ export function WhatsOnPage() {
                     <div className={styles.media}>
                       {photo ? (
                         <Image
-                          className={styles.photo}
+                          className={photo.backdrop ? styles.whole : styles.photo}
                           src={photo.src}
                           alt={photo.alt[lang]}
                           fill
                           sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 360px"
-                          style={{ objectPosition: photo.position }}
+                          style={photo.backdrop ? { backgroundColor: photo.backdrop } : { objectPosition: photo.position }}
                           onError={function showPosterInstead() {
                             setMissing(function add(list) {
                               return list.includes(photo.src) ? list : [...list, photo.src];
